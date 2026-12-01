@@ -4,7 +4,8 @@ export type ProjectCategory =
   | 'Wedding Films'
   | 'Reels & Shorts'
   | 'Motion Graphics'
-  | 'Color Grading';
+  | 'Color Grading'
+  | 'Car Video Editing';
 
 export interface Project {
   id: string;
@@ -24,6 +25,15 @@ export interface Project {
   isFeatured?: boolean;
   colorGradeTags?: string[];
   gridSpan?: 'normal' | 'wide' | 'tall';
+  hidden?: boolean; // keep the entry but don't show it on the site
+  previewUrl?: string; // short muted clip that plays when the card is hovered
+  breakdown?: EditBreakdownData; // shot-by-shot cut map shown in the project preview
+}
+
+export interface EditBreakdownData {
+  duration: number; // seconds
+  shotStarts: number[]; // start time (s) of every shot, first is 0
+  spriteUrl: string; // one thumbnail per shot, tiled left-to-right in a single row
 }
 
 export interface Service {

@@ -4,6 +4,7 @@ import { X, Play, Pause, Volume2, VolumeX, Clock, Monitor, Layers, ArrowRight, C
 import { Project } from '../types/portfolio';
 import { soundManager } from '../utils/audio';
 import { parseVideoUrl } from '../utils/video';
+import { EditBreakdown } from './EditBreakdown';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -130,8 +131,19 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           {/* Video Player Header */}
           <div
             onClick={togglePlay}
-            className="relative aspect-video w-full bg-black overflow-hidden group cursor-pointer"
+            className={`relative w-full bg-black overflow-hidden group cursor-pointer ${
+              project.aspectRatio === '9:16' ? 'h-[70vh] sm:h-auto sm:aspect-video' : 'aspect-video'
+            }`}
           >
+            {/* Ambient blurred backdrop fills the side bars for vertical videos */}
+            {project.aspectRatio === '9:16' && (
+              <img
+                src={project.thumbnailUrl}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-40 pointer-events-none"
+              />
+            )}
             {(() => {
               const videoSource = parseVideoUrl(project.videoUrl || '');
               if (videoSource.type === 'youtube' || videoSource.type === 'vimeo') {
@@ -158,7 +170,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     loop
                     onPlay={() => setIsPlaying(true)}
                     onPause={() => setIsPlaying(false)}
-                    className="w-full h-full object-contain"
+                    className="relative w-full h-full object-contain"
                   />
 
                   {/* Play Button Overlay when paused */}
@@ -213,12 +225,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                         {project.duration} · {project.aspectRatio}
                       </span>
                     </div>
-
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">
-                        PRORES 422 HQ
-                      </span>
-                    </div>
                   </div>
                 </>
               );
@@ -254,6 +260,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             <p className="text-base text-[#D1D5DB] font-body leading-relaxed mb-8">
               {project.fullDescription}
             </p>
+
+            {/* Shot-by-shot cut map (only for projects that have one) */}
+            {project.breakdown && <EditBreakdown data={project.breakdown} videoRef={videoRef} />}
 
             {/* Two Columns: Editing Process & Software Stack */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-white/10 mb-8">

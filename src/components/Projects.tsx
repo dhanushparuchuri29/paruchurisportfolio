@@ -4,7 +4,10 @@ import { Sparkles, Play, ArrowUpRight, Clock, Monitor } from 'lucide-react';
 import { PROJECTS_DATA } from '../data/projects';
 import { Project, ProjectCategory } from '../types/portfolio';
 import { ProjectModal } from './ProjectModal';
+import { HoverPreview } from './HoverPreview';
 import { soundManager } from '../utils/audio';
+
+const VISIBLE_PROJECTS = PROJECTS_DATA.filter((p) => !p.hidden);
 
 const CATEGORIES: ProjectCategory[] = [
   'All Projects',
@@ -12,7 +15,7 @@ const CATEGORIES: ProjectCategory[] = [
   'Wedding Films',
   'Reels & Shorts',
   'Motion Graphics',
-  'Color Grading',
+  'Car Video Editing',
 ];
 
 export const Projects: React.FC = () => {
@@ -20,9 +23,14 @@ export const Projects: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null);
 
+  // Only show filters that have at least one project.
+  const categories = CATEGORIES.filter(
+    (cat) => cat === 'All Projects' || VISIBLE_PROJECTS.some((p) => p.category === cat)
+  );
+
   const filteredProjects = activeCategory === 'All Projects'
-    ? PROJECTS_DATA
-    : PROJECTS_DATA.filter((p) => p.category === activeCategory);
+    ? VISIBLE_PROJECTS
+    : VISIBLE_PROJECTS.filter((p) => p.category === activeCategory);
 
   const handleOpenProject = (project: Project) => {
     if (project.externalUrl) {
@@ -58,7 +66,7 @@ export const Projects: React.FC = () => {
 
         {/* Filter Categories Bar */}
         <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-14 no-scrollbar">
-          {CATEGORIES.map((cat) => {
+          {categories.map((cat) => {
             const isActive = activeCategory === cat;
             return (
               <button
@@ -113,6 +121,9 @@ export const Projects: React.FC = () => {
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-90 group-hover:brightness-100"
                     />
+
+                    {/* Muted clip preview on hover */}
+                    {project.previewUrl && <HoverPreview src={project.previewUrl} active={isHovered} />}
 
                     {/* Dark gradient overlay that animates on hover */}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#08090B] via-[#08090B]/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300" />
@@ -203,7 +214,7 @@ export const Projects: React.FC = () => {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
         onSelectProject={(p) => setSelectedProject(p)}
-        allProjects={PROJECTS_DATA.filter((p) => !p.externalUrl)}
+        allProjects={VISIBLE_PROJECTS.filter((p) => !p.externalUrl)}
       />
     </section>
   );

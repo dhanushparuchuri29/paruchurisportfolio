@@ -22,7 +22,7 @@ export const Showreel: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-[#B58CFF] mb-3">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>SHOWREEL 2026</span>
+              <span>FEATURED EDIT</span>
             </div>
             <h2 className="text-4xl sm:text-6xl font-black font-heading tracking-tighter uppercase text-[#F5F5F5]">
               MY WORLD IN MOTION.
@@ -65,7 +65,7 @@ export const Showreel: React.FC = () => {
           <div className="w-full h-full relative">
             <img
               src={showreelPoster}
-              alt="Dhanush 2026 Showreel Preview"
+              alt="Can You Remember Who You Were, cinematic story edit by Dhanush"
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-90 group-hover:brightness-100"
             />
             {/* Cinematic Gradient Overlays */}
@@ -77,14 +77,14 @@ export const Showreel: React.FC = () => {
           <div className="absolute top-6 left-6 right-6 flex items-center justify-between text-xs font-mono text-white/90 z-20 pointer-events-none">
             <span className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10">
               <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
-              <span className="tracking-wider uppercase">4K EDITING & SOUND SHOWREEL</span>
+              <span className="tracking-wider uppercase">CINEMATIC STORY & SOUND DESIGN</span>
             </span>
 
             <span className="flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-rose-400 font-semibold">
               <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                 <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
               </svg>
-              <span>YouTube 4K</span>
+              <span>YouTube</span>
             </span>
           </div>
 
@@ -97,10 +97,10 @@ export const Showreel: React.FC = () => {
           <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 bg-gradient-to-t from-black via-black/80 to-transparent z-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#B58CFF] block mb-1">
-                YOUTUBE PREMIERE
+                NOW ON YOUTUBE
               </span>
               <h3 className="text-xl sm:text-2xl font-black font-heading text-white">
-                Click to Watch 2026 Showreel
+                Can You Remember Who You Were
               </h3>
             </div>
 

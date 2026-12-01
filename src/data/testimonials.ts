@@ -23,7 +23,7 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
   {
     id: 'test-3',
     clientName: 'Sreekar',
-    clientRole: 'CEO induri solutions',
+    clientRole: 'CEO, Induri Solutions',
     companyOrChannel: '',
     projectType: 'Weekly Short-Form Retention Edits',
     quote: 'It has been absolutely amazing working with Dhanush! His freelancing profile really caught my attention, and his skills have definitely surpassed my expectations. He has an amazing sense of timing, color grading, and visual storytelling. Communication was smooth throughout the entire process, and he gave me the final video before time..',

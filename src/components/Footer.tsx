@@ -50,9 +50,9 @@ export const Footer: React.FC = () => {
           <div className="flex flex-wrap items-center gap-6 text-xs sm:text-sm font-mono">
             <a href="#home" className="hover:text-[#F5F5F5] transition-colors">Home</a>
             <a href="#showreel" className="hover:text-[#F5F5F5] transition-colors">Showreel</a>
+            <a href="#work" className="hover:text-[#F5F5F5] transition-colors">Work</a>
             <a href="#about" className="hover:text-[#F5F5F5] transition-colors">About</a>
             <a href="#services" className="hover:text-[#F5F5F5] transition-colors">Services</a>
-            <a href="#work" className="hover:text-[#F5F5F5] transition-colors">Work</a>
             <a href="#contact" className="hover:text-[#F5F5F5] transition-colors">Contact</a>
           </div>
 

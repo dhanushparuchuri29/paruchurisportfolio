@@ -11,6 +11,7 @@ import { Projects } from './components/Projects';
 import { BeforeAfter } from './components/BeforeAfter';
 import { Process } from './components/Process';
 import { Testimonials } from './components/Testimonials';
+import { ScrollTimeline } from './components/ScrollTimeline';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
@@ -32,6 +33,9 @@ export default function App() {
 
       {/* Sticky Blurred Navbar */}
       <Navbar isScrolled={isScrolled} />
+
+      {/* Editing-timeline navigator docked at the bottom (desktop) */}
+      <ScrollTimeline />
 
       {/* Main Content Sections */}
       <main className="relative">
@@ -92,6 +96,9 @@ export default function App() {
         {/* 2. Showreel Section */}
         <Showreel />
 
+        {/* 3. Selected Work (Main Portfolio) — moved up so visitors see work first */}
+        <Projects />
+
         {/* 3. About Section */}
         <About />
 
@@ -100,9 +107,6 @@ export default function App() {
 
         {/* 5. Software & Toolkit */}
         <Software />
-
-        {/* 6. Selected Work (Main Portfolio) */}
-        <Projects />
 
         {/* 7. Before & After Color Grading Slider */}
         <BeforeAfter />

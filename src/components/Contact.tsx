@@ -18,6 +18,7 @@ export const Contact: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formError, setFormError] = useState('');
+  const [sendFailed, setSendFailed] = useState(false);
 
   const dhanushEmail = 'dhanushparuchuri7@gmail.com';
 
@@ -67,6 +68,7 @@ export const Contact: React.FC = () => {
     e.preventDefault();
     soundManager.playClick();
     setFormError('');
+    setSendFailed(false);
 
     // Spam honeypot triggered
     if (botField) {
@@ -91,16 +93,15 @@ export const Contact: React.FC = () => {
         }),
       });
 
-      if (response.ok || response.status === 200 || response.status === 302 || response.type === 'opaque') {
+      if (response.ok) {
         setSubmitted(true);
       } else {
-        // Fallback gracefully for local dev or preview environments
-        setSubmitted(true);
+        throw new Error(`Form endpoint responded with ${response.status}`);
       }
     } catch (err) {
-      console.warn('Form submission note:', err);
-      // Graceful fallback so user is never blocked
-      setSubmitted(true);
+      console.warn('Contact form could not be sent:', err);
+      setSendFailed(true);
+      setFormError("Your message couldn't be sent from this page. Nothing was lost: use the button below to send it by email instead.");
     } finally {
       setIsSubmitting(false);
     }
@@ -253,6 +254,21 @@ export const Contact: React.FC = () => {
               {formError && (
                 <div className="p-4 mb-6 rounded-xl bg-red-500/10 border border-red-500/30 text-xs font-mono text-red-300">
                   {formError}
+                  {sendFailed && (
+                    <a
+                      href={`mailto:${dhanushEmail}?subject=${encodeURIComponent(`Project Inquiry: ${formData.projectType}`)}&body=${encodeURIComponent(
+                        `Hi Dhanush,
+
+${formData.description}
+
+— ${formData.name} (${formData.email})`
+                      )}`}
+                      className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#B58CFF] text-[#08090B] font-bold text-xs hover:bg-white transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      Send by email instead
+                    </a>
+                  )}
                 </div>
               )}
 

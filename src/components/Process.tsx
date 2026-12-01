@@ -64,7 +64,7 @@ export const Process: React.FC = () => {
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#A5A5A5] max-w-md font-body leading-relaxed">
-            A systematic, collaborative post-production pipeline delivering cinema-grade results without delays.
+            A systematic, collaborative post-production pipeline delivering cinema-grade results without delays. Timeline shown is typical for a long-form edit; reels and shorts move faster.
           </p>
         </div>
 

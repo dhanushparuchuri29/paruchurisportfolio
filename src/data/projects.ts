@@ -26,6 +26,8 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 'wedding-stories',
+    // Hidden until the real wedding film replaces the sample video below.
+    hidden: true,
     title: 'Wedding Stories | Emotional Wedding Film',
     category: 'Wedding Films',
     client: 'Kavya & Rohan Highlights',
@@ -48,26 +50,33 @@ export const PROJECTS_DATA: Project[] = [
     gridSpan: 'normal'
   },
   {
-    id: 'cinematic-moments',
-    title: 'Cinematic Moments | Color Grading Showcase',
-    category: 'Color Grading',
-    client: 'Indie Short Film / Grading Study',
-    year: '2025',
-    duration: '01:50',
-    aspectRatio: '2.39:1',
-    software: ['DaVinci Resolve Studio'],
-    shortDescription: 'Taking flat, washed-out Sony S-Log3 and ARRI LogC footage and transforming it into rich, 35mm film-inspired scenes.',
-    fullDescription: 'A side-by-side study showing how raw camera sensor files get molded into cinema-quality images. The focus here was on preserving highlights in bright skies while lifting shadow details in the actors’ faces, finishing with a custom film contrast curve that adds weight and texture.',
+    id: 'automotive-cinematics',
+    title: 'Automotive Cinematics | 2027 BMW X5 Reel',
+    category: 'Car Video Editing',
+    client: 'Hendrick BMW Northlake · 2027 BMW X5 Reel',
+    year: '2026',
+    duration: '00:39',
+    aspectRatio: '9:16',
+    software: ['Adobe Premiere Pro', 'After Effects', 'DaVinci Resolve'],
+    shortDescription: 'A cinematic automotive edit showcasing visual storytelling, dynamic cuts, smooth transitions and rich color grading.',
+    fullDescription: 'A cinematic automotive edit showcasing visual storytelling, dynamic cuts, smooth transitions and rich color grading. Built as a vertical dealership reel for the 2027 BMW X5, it moves from tight design details and a top-down reveal into the interior, performance and a direct call to action.',
     editingProcess: [
-      'Standardized color spaces using DaVinci Color Management (ACEScc)',
-      'Tracked qualifier masks to isolate and soften actor face highlights',
-      'Added subtle halation around specular light sources for an analog touch',
-      'Matched shots filmed hours apart so the entire scene looks continuous'
+      'Structured the reel as a story: reveal, presenter hook, interior, performance, call to action',
+      'Cut on music beats with speed ramps and match cuts between exterior and interior details',
+      'Designed smooth motion transitions and animated kinetic title cards',
+      'Graded for glossy, high-contrast reflections and clean, true-to-life paint tones'
     ],
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1200&auto=format&fit=crop',
-    isFeatured: false,
-    colorGradeTags: ['35mm Film Print', 'Subtle Halation', 'Deep Shadow Detail'],
+    videoUrl: '/videos/automotive-cinematics.mp4',
+    previewUrl: '/videos/automotive-cinematics-preview.mp4',
+    breakdown: {
+      duration: 39.03,
+      // Shot changes detected from the final export (ffmpeg scene detection)
+      shotStarts: [0, 1, 2, 3, 4, 5, 10.53, 12.03, 13.8, 16.9, 17.53, 18.53, 19.53, 21.3, 22.4, 24.03, 26.03, 26.97, 28.53, 29.53, 31.53, 32.03, 33.03, 33.6, 37.1],
+      spriteUrl: '/videos/automotive-cinematics-shots.jpg'
+    },
+    thumbnailUrl: '/assets/aistudio/automotive_cinematics_thumb.jpg',
+    isFeatured: true,
+    colorGradeTags: ['Glossy Reflections', 'Cool Blue Highlights', 'Deep Contrast Blacks'],
     gridSpan: 'normal'
   },
   {
@@ -79,7 +88,7 @@ export const PROJECTS_DATA: Project[] = [
     duration: '00:27',
     aspectRatio: '16:9',
     software: ['Adobe Premiere Pro', 'After Effects', 'DaVinci Resolve'],
-    shortDescription: 'A high-impact documentary style edit combining kinetic typography, paper-tear collage motion graphics, and punchy audio sound design.',
+    shortDescription: 'A high-impact documentary-style edit combining kinetic typography, paper-tear collage motion graphics, and punchy audio sound design.',
     fullDescription: 'Crafted in a signature documentary storytelling style designed for high audience retention. Built around the core theme that video editing is the invisible art shaping what we see and feel. Features layered paper-rip collage transitions, custom animated typography, archival overlays, and punchy sound foley timed precisely to the narrator\'s vocal cadence.',
     editingProcess: [
       'Structured narrative pacing to synchronize with the voiceover\'s emotional beats',
@@ -111,6 +120,7 @@ export const PROJECTS_DATA: Project[] = [
       'Rendered in ultra-high resolution with smooth optical motion blur'
     ],
     videoUrl: '/assets/aistudio/motion_graphics.mp4',
+    previewUrl: '/assets/aistudio/motion_graphics.mp4',
     thumbnailUrl: '/assets/aistudio/motion_graphics_thumb.jpg',
     isFeatured: true,
     colorGradeTags: ['Holographic Cyan', 'Electric Violet Glow', 'Deep Contrast Black'],
@@ -125,7 +135,7 @@ export const PROJECTS_DATA: Project[] = [
     duration: '00:22',
     aspectRatio: '16:9',
     software: ['Adobe Premiere Pro', 'After Effects', 'DaVinci Resolve'],
-    shortDescription: 'High-energy fast-paced YouTube editing combining dynamic jump cuts, green screen keying, kinetic title animations, and punchy sound design.',
+    shortDescription: 'Fast-paced YouTube edit combining dynamic jump cuts, green screen keying, kinetic title animations, and punchy sound design.',
     fullDescription: 'An intense, high-retention creator edit demonstrating modern YouTube storytelling techniques. Features tight jump cuts to eliminate pauses, green screen replacement into an industrial warehouse and neon tunnel, animated kinetic subtitles, chromatic split glitch transitions, and layered sound effects (whooshes, risers, and impact hits).',
     editingProcess: [
       'Aggressive pacing to eliminate dead air while preserving natural speech cadence',

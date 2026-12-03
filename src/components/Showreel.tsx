@@ -3,8 +3,8 @@ import { Sparkles, ArrowUpRight, Play } from 'lucide-react';
 import { soundManager } from '../utils/audio';
 
 export const Showreel: React.FC = () => {
-  const showreelUrl = 'https://youtu.be/Ozp4GkxUCLQ?si=c8qxJPuEykA1IxCD';
-  const showreelPoster = '/assets/aistudio/showreel_poster.jpg';
+  const showreelUrl = 'https://youtu.be/E6QHxoHHwZs?si=M8mgJg6_EcpgcbXT';
+  const showreelPoster = '/assets/aistudio/motion_graphics_reel_thumb.jpg';
 
   const handleClick = () => {
     soundManager.playClick();
@@ -65,7 +65,7 @@ export const Showreel: React.FC = () => {
           <div className="w-full h-full relative">
             <img
               src={showreelPoster}
-              alt="Can You Remember Who You Were, cinematic story edit by Dhanush"
+              alt="Motion graphics by Dhanush"
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-90 group-hover:brightness-100"
             />
             {/* Cinematic Gradient Overlays */}
@@ -77,7 +77,7 @@ export const Showreel: React.FC = () => {
           <div className="absolute top-6 left-6 right-6 flex items-center justify-between text-xs font-mono text-white/90 z-20 pointer-events-none">
             <span className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10">
               <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
-              <span className="tracking-wider uppercase">CINEMATIC STORY & SOUND DESIGN</span>
+              <span className="tracking-wider uppercase">MOTION GRAPHICS & TITLES</span>
             </span>
 
             <span className="flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-rose-400 font-semibold">
@@ -100,7 +100,7 @@ export const Showreel: React.FC = () => {
                 NOW ON YOUTUBE
               </span>
               <h3 className="text-xl sm:text-2xl font-black font-heading text-white">
-                Can You Remember Who You Were
+                Motion Graphics
               </h3>
             </div>
 

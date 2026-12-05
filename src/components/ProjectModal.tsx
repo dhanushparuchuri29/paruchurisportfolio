@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
+import { cdn, cdnImg } from '../utils/cdn';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Play, Pause, Volume2, VolumeX, Clock, Monitor, Layers, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Project } from '../types/portfolio';
@@ -154,7 +155,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             {/* Ambient blurred backdrop fills the side bars for vertical videos */}
             {project.aspectRatio === '9:16' && (
               <img
-                src={project.thumbnailUrl}
+                {...cdnImg(project.thumbnailUrl)}
                 alt=""
                 aria-hidden="true"
                 className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-40 pointer-events-none"
@@ -179,7 +180,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   <video
                     ref={videoRef}
                     src={project.videoUrl}
-                    poster={project.thumbnailUrl}
+                    poster={cdn(project.thumbnailUrl)}
                     playsInline
                     preload="auto"
                     muted={isMuted}

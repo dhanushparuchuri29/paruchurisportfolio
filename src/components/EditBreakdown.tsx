@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { cdn } from '../utils/cdn';
 import { Scissors } from 'lucide-react';
 import { EditBreakdownData } from '../types/portfolio';
 import { soundManager } from '../utils/audio';
@@ -100,7 +101,7 @@ export const EditBreakdown: React.FC<Props> = ({ data, videoRef }) => {
                 style={{
                   flexGrow: s.length,
                   flexBasis: 0,
-                  backgroundImage: `url(${spriteUrl})`,
+                  backgroundImage: `url(${cdn(spriteUrl)})`,
                   backgroundSize: spriteSize,
                   backgroundPosition: spritePos(i),
                 }}
@@ -130,7 +131,7 @@ export const EditBreakdown: React.FC<Props> = ({ data, videoRef }) => {
             <div className="p-1.5 rounded-xl bg-[#0E1015] border border-white/15 shadow-2xl">
               <div
                 className="w-[72px] h-32 rounded-lg"
-                style={{ backgroundImage: `url(${spriteUrl})`, backgroundSize: spriteSize, backgroundPosition: spritePos(hovered) }}
+                style={{ backgroundImage: `url(${cdn(spriteUrl)})`, backgroundSize: spriteSize, backgroundPosition: spritePos(hovered) }}
               />
               <div className="mt-1 text-center text-[10px] font-mono text-[#A5A5A5]">
                 #{hovered + 1} · {shots[hovered].length.toFixed(1)}s

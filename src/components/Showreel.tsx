@@ -1,4 +1,5 @@
 import React from 'react';
+import { cdnImg } from '../utils/cdn';
 import { Sparkles, ArrowUpRight, Play } from 'lucide-react';
 import { soundManager } from '../utils/audio';
 
@@ -64,7 +65,7 @@ export const Showreel: React.FC = () => {
           {/* Poster image preview */}
           <div className="w-full h-full relative">
             <img
-              src={showreelPoster}
+              {...cdnImg(showreelPoster)}
               alt="Motion graphics by Dhanush"
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-90 group-hover:brightness-100"
             />

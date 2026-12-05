@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { cdnImg } from '../utils/cdn';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, Play, ArrowUpRight, Clock, Monitor } from 'lucide-react';
 import { PROJECTS_DATA } from '../data/projects';
@@ -116,7 +117,7 @@ export const Projects: React.FC = () => {
                   {/* Thumbnail / Video Container */}
                   <div className={`relative w-full overflow-hidden ${isWide ? 'aspect-[16/9] sm:aspect-[21/9]' : 'aspect-[4/3] sm:aspect-[16/10]'}`}>
                     <img
-                      src={project.thumbnailUrl}
+                      {...cdnImg(project.thumbnailUrl)}
                       alt={project.title}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-90 group-hover:brightness-100"

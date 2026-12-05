@@ -21,6 +21,7 @@ export interface Project {
   editingProcess: string[];
   thumbnailUrl: string;
   videoUrl?: string; // Direct MP4 or high quality embeddable demo video
+  videoFallbackUrl?: string; // used if videoUrl fails to load (e.g. CDN unreachable)
   externalUrl?: string; // Direct external link (e.g. YouTube) that opens when clicked
   isFeatured?: boolean;
   colorGradeTags?: string[];

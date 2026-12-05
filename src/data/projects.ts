@@ -66,7 +66,10 @@ export const PROJECTS_DATA: Project[] = [
       'Designed smooth motion transitions and animated kinetic title cards',
       'Graded for glossy, high-contrast reflections and clean, true-to-life paint tones'
     ],
-    videoUrl: '/videos/automotive-cinematics-720p.mp4',
+    // Served from the jsDelivr CDN (pinned to the commit that added the file): it streams much
+    // faster than Netlify for visitors in India. The copy on this site is the fallback.
+    videoUrl: 'https://cdn.jsdelivr.net/gh/dhanushparuchuri29/paruchurisportfolio@33c23c9/public/videos/automotive-cinematics-720p.mp4',
+    videoFallbackUrl: '/videos/automotive-cinematics-720p.mp4',
     previewUrl: '/videos/automotive-cinematics-preview.mp4',
     breakdown: {
       duration: 39.03,

@@ -60,6 +60,20 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     });
   }, [project?.id, project?.videoUrl]);
 
+  // If the primary (CDN) video hasn't loaded anything after 8s, switch to the fallback copy.
+  useEffect(() => {
+    const video = videoRef.current;
+    const fallback = project?.videoFallbackUrl;
+    if (!video || !fallback) return;
+    const timer = window.setTimeout(() => {
+      if (video.readyState < 2 && !video.src.endsWith(fallback)) {
+        video.src = fallback;
+        video.play().catch(() => {});
+      }
+    }, 8000);
+    return () => window.clearTimeout(timer);
+  }, [project?.id, project?.videoFallbackUrl]);
+
   if (!project) return null;
 
   const togglePlay = async () => {
@@ -172,6 +186,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     loop
                     onPlay={() => setIsPlaying(true)}
                     onPause={() => setIsPlaying(false)}
+                    onError={(e) => {
+                      const v = e.currentTarget;
+                      if (project.videoFallbackUrl && !v.src.endsWith(project.videoFallbackUrl)) {
+                        v.src = project.videoFallbackUrl;
+                        v.play().catch(() => {});
+                      }
+                    }}
                     onWaiting={() => setIsBuffering(true)}
                     onCanPlay={() => setIsBuffering(false)}
                     onPlaying={() => setIsBuffering(false)}

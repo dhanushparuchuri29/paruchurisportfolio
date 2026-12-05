@@ -66,7 +66,7 @@ export const PROJECTS_DATA: Project[] = [
       'Designed smooth motion transitions and animated kinetic title cards',
       'Graded for glossy, high-contrast reflections and clean, true-to-life paint tones'
     ],
-    videoUrl: '/videos/automotive-cinematics.mp4',
+    videoUrl: '/videos/automotive-cinematics-720p.mp4',
     previewUrl: '/videos/automotive-cinematics-preview.mp4',
     breakdown: {
       duration: 39.03,

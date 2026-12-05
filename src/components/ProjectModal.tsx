@@ -22,6 +22,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [audioBlocked, setAudioBlocked] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -36,6 +37,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !project?.videoUrl) return;
+    setIsBuffering(true);
 
     try {
       video.load();
@@ -170,12 +172,23 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     loop
                     onPlay={() => setIsPlaying(true)}
                     onPause={() => setIsPlaying(false)}
+                    onWaiting={() => setIsBuffering(true)}
+                    onCanPlay={() => setIsBuffering(false)}
+                    onPlaying={() => setIsBuffering(false)}
                     className="relative w-full h-full object-contain"
                   />
 
+                  {/* Loading indicator while the video buffers */}
+                  {isBuffering && (
+                    <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 pointer-events-none">
+                      <span className="w-12 h-12 rounded-full border-[3px] border-white/15 border-t-[#B58CFF] animate-spin" />
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-white/70">Loading video…</span>
+                    </div>
+                  )}
+
                   {/* Play Button Overlay when paused */}
                   <AnimatePresence>
-                    {!isPlaying && (
+                    {!isPlaying && !isBuffering && (
                       <motion.div
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}

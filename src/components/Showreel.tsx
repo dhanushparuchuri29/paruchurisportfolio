@@ -4,7 +4,7 @@ import { soundManager } from '../utils/audio';
 
 export const Showreel: React.FC = () => {
   const showreelUrl = 'https://youtu.be/E6QHxoHHwZs?si=M8mgJg6_EcpgcbXT';
-  const showreelPoster = '/assets/aistudio/motion_graphics_reel_thumb.jpg';
+  const showreelPoster = '/assets/aistudio/motion_graphics_reel_thumb.webp';
 
   const handleClick = () => {
     soundManager.playClick();

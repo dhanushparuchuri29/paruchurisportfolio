@@ -11,7 +11,20 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kanit:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Fonts load without blocking the first paint (text shows in a system font, then swaps) -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kanit:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kanit:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kanit:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+    <style>
+      html, body { background: #08090B; margin: 0; }
+      #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #08090B; color: #F5F5F5; z-index: 100; }
+      #boot .logo { font: 800 20px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: .16em; }
+      #boot .logo span { color: #B58CFF; }
+      #boot .bar { width: 120px; height: 2px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; }
+      #boot .bar::after { content: ""; display: block; width: 40%; height: 100%; background: linear-gradient(90deg, #8C52FF, #B58CFF); box-shadow: 0 0 10px #B58CFF; animation: boot 1.1s ease-in-out infinite; }
+      @keyframes boot { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { #boot .bar::after { animation: none; width: 100%; } }
+    </style>
   </head>
   <body class="bg-[#08090B] text-[#F5F5F5] antialiased selection:bg-[#B58CFF] selection:text-[#08090B] overflow-x-hidden">
     <!-- Netlify Forms static detection form for SPA deployment -->
@@ -25,7 +38,13 @@
     </form>
 
     
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown instantly while the app's JavaScript downloads; React replaces it on start -->
+      <div id="boot" role="status" aria-label="Loading">
+        <div class="logo">DHANUSH<span>.</span></div>
+        <div class="bar"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

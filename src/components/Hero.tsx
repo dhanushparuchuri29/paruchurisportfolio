@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { motion } from 'motion/react';
 import { ArrowDown, Sparkles, Play, Mail } from 'lucide-react';
-import { Hero3DCanvas } from './Hero3DCanvas';
 import { soundManager } from '../utils/audio';
+
+// The 3D canvas pulls in three.js (~half of the site's JavaScript), so it loads after the page shows.
+const Hero3DCanvas = lazy(() => import('./Hero3DCanvas').then((m) => ({ default: m.Hero3DCanvas })));
 
 export const Hero: React.FC = () => {
   const scrollTo = (id: string) => {
@@ -17,7 +19,9 @@ export const Hero: React.FC = () => {
       className="relative min-h-screen w-full flex flex-col justify-between pt-28 pb-12 px-6 sm:px-8 lg:px-12 overflow-hidden bg-[#08090B]"
     >
       {/* 3D WebGL Canvas Layer */}
-      <Hero3DCanvas />
+      <Suspense fallback={null}>
+        <Hero3DCanvas />
+      </Suspense>
 
       {/* Atmospheric Radial Glow Behind Content */}
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#B58CFF]/15 blur-[140px] pointer-events-none rounded-full" />

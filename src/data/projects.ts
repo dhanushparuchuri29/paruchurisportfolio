@@ -19,7 +19,7 @@ export const PROJECTS_DATA: Project[] = [
       'Color graded for natural twilight warm tones with soft highlight roll-offs'
     ],
     externalUrl: 'https://youtu.be/Ozp4GkxUCLQ?si=c8qxJPuEykA1IxCD',
-    thumbnailUrl: '/assets/aistudio/remember_sound_design_thumb.jpg',
+    thumbnailUrl: '/assets/aistudio/remember_sound_design_thumb.webp',
     isFeatured: true,
     colorGradeTags: ['Filmic Twilight', 'Warm Sunset Tone', 'Clean Skin Colors'],
     gridSpan: 'wide'
@@ -75,9 +75,9 @@ export const PROJECTS_DATA: Project[] = [
       duration: 39.03,
       // Shot changes detected from the final export (ffmpeg scene detection)
       shotStarts: [0, 1, 2, 3, 4, 5, 10.53, 12.03, 13.8, 16.9, 17.53, 18.53, 19.53, 21.3, 22.4, 24.03, 26.03, 26.97, 28.53, 29.53, 31.53, 32.03, 33.03, 33.6, 37.1],
-      spriteUrl: '/videos/automotive-cinematics-shots.jpg'
+      spriteUrl: '/videos/automotive-cinematics-shots.webp'
     },
-    thumbnailUrl: '/assets/aistudio/automotive_cinematics_thumb.jpg',
+    thumbnailUrl: '/assets/aistudio/automotive_cinematics_thumb.webp',
     isFeatured: true,
     colorGradeTags: ['Glossy Reflections', 'Cool Blue Highlights', 'Deep Contrast Blacks'],
     gridSpan: 'normal'
@@ -100,7 +100,7 @@ export const PROJECTS_DATA: Project[] = [
       'Graded in DaVinci Resolve with film print contrast, warm highlights, and subtle grain'
     ],
     externalUrl: 'https://youtu.be/tcYeG3RStbw?si=rM5AT6JgPdpFKAHi',
-    thumbnailUrl: '/assets/aistudio/file_00000000b934820ba1747c4f8fe24403_2d3a2c8c.png',
+    thumbnailUrl: '/assets/aistudio/documentary_edit_thumb.webp',
     isFeatured: true,
     colorGradeTags: ['Documentary Contrast', 'Punchy Paper Texture', 'Warm Highlights'],
     gridSpan: 'normal'
@@ -124,7 +124,7 @@ export const PROJECTS_DATA: Project[] = [
     ],
     videoUrl: '/assets/aistudio/motion_graphics.mp4',
     previewUrl: '/assets/aistudio/motion_graphics.mp4',
-    thumbnailUrl: '/assets/aistudio/motion_graphics_thumb.jpg',
+    thumbnailUrl: '/assets/aistudio/motion_graphics_thumb.webp',
     isFeatured: true,
     colorGradeTags: ['Holographic Cyan', 'Electric Violet Glow', 'Deep Contrast Black'],
     gridSpan: 'normal'
@@ -147,7 +147,7 @@ export const PROJECTS_DATA: Project[] = [
       'Layered micro-sound design synchronized with every cut, visual gag, and transition'
     ],
     externalUrl: 'https://youtu.be/-Cv3gQDWc9g?si=jHaz4hyKO7RW2yOi',
-    thumbnailUrl: '/assets/aistudio/visual_stories_thumb.jpg',
+    thumbnailUrl: '/assets/aistudio/visual_stories_thumb.webp',
     isFeatured: true,
     colorGradeTags: ['Punchy Contrast', 'Clean Chroma Key', 'Neon Ambience'],
     gridSpan: 'wide'

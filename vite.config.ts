@@ -6,6 +6,23 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
+    build: {
+      // Hashed JS/CSS go to /_app/ so they can be cached forever (see netlify.toml).
+      assetsDir: '_app',
+      rollupOptions: {
+        output: {
+          // Separate rarely-changing libraries so returning visitors keep them cached.
+          manualChunks(id: string) {
+            if (!id.includes('node_modules')) return undefined;
+            if (id.includes('/three/')) return 'three';
+            if (id.includes('/motion') || id.includes('framer-motion')) return 'motion';
+            if (id.includes('/react') || id.includes('/scheduler/')) return 'react';
+            if (id.includes('lucide-react')) return 'icons';
+            return 'vendor';
+          },
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

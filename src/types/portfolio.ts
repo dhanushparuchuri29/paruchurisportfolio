@@ -5,7 +5,8 @@ export type ProjectCategory =
   | 'Reels & Shorts'
   | 'Motion Graphics'
   | 'Color Grading'
-  | 'Car Video Editing';
+  | 'Car Video Editing'
+  | 'Game Edits';
 
 export interface Project {
   id: string;

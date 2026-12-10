@@ -25,28 +25,27 @@ export const PROJECTS_DATA: Project[] = [
     gridSpan: 'wide'
   },
   {
-    id: 'wedding-stories',
-    // Hidden until the real wedding film replaces the sample video below.
-    hidden: true,
-    title: 'Wedding Stories | Emotional Wedding Film',
-    category: 'Wedding Films',
-    client: 'Kavya & Rohan Highlights',
-    year: '2025',
-    duration: '04:12',
+    id: 'game-edit',
+    title: 'Game Edit | SchoolBoy Runaway YouTube Hook',
+    category: 'Game Edits',
+    client: 'Gaming YouTube Channel · SchoolBoy Runaway',
+    year: '2026',
+    duration: '00:54',
     aspectRatio: '16:9',
-    software: ['Adobe Premiere Pro', 'DaVinci Resolve'],
-    shortDescription: 'A warm, candid wedding film weaving intimate handwritten vows with sunset celebrations and unscripted laughter.',
-    fullDescription: 'We had over 12 hours of raw footage shot across 3 cameras with challenging mixed indoor and sunset lighting. I built the entire story around their personal vows, letting the real voices lead the pacing instead of relying purely on a background song. I kept the colors warm, glowing, and natural so the footage feels timeless rather than trendy.',
+    software: ['Adobe Premiere Pro', 'After Effects'],
+    shortDescription: 'A high-energy gaming YouTube hook with punchy captions, facecam-over-gameplay, pop-up graphics and sound design that keeps viewers watching.',
+    fullDescription: 'An opening hook for a gaming video where the creator plays SchoolBoy Runaway. It cuts between the facecam and gameplay, uses bold word-by-word captions, pop-up cards and meme graphics, plus screen shakes, glitches and sound effects timed to every beat to keep retention high from the first second.',
     editingProcess: [
-      'Synced 3 cameras with wireless lapel audio and room ambient mics',
-      'Cleaned up wind noise and echo from the outdoor ceremony audio',
-      'Choreographed speed ramps on the dance floor to match musical downbeats',
-      'Dialed in flattering, natural skin tones under changing sunlight in DaVinci'
+      'Tight jump cuts on the talking parts, landing on word boundaries',
+      'Facecam picture-in-picture over gameplay, with callouts on key moments',
+      'Pop-up graphics, title cards and kinetic word-by-word captions',
+      'Sound effects, whooshes and impacts synced to cuts and visual gags'
     ],
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop',
+    videoUrl: '/videos/game-edit-720p.mp4',
+    previewUrl: '/videos/game-edit-preview.mp4',
+    thumbnailUrl: '/assets/aistudio/game_edit_thumb.webp',
     isFeatured: true,
-    colorGradeTags: ['Warm Golden Hour', 'Natural Skin Tones', 'Soft Film Curve'],
+    colorGradeTags: ['Neon Facecam Glow', 'Punchy Gameplay Colour', 'High-Retention Pacing'],
     gridSpan: 'normal'
   },
   {

@@ -17,6 +17,7 @@ const CATEGORIES: ProjectCategory[] = [
   'Reels & Shorts',
   'Motion Graphics',
   'Car Video Editing',
+  'Game Edits',
 ];
 
 export const Projects: React.FC = () => {

@@ -41,7 +41,9 @@ export const PROJECTS_DATA: Project[] = [
       'Pop-up graphics, title cards and kinetic word-by-word captions',
       'Sound effects, whooshes and impacts synced to cuts and visual gags'
     ],
-    videoUrl: '/videos/game-edit-720p.mp4',
+    // Streams from the jsDelivr CDN (pinned to the commit that added it); this site's copy is the fallback.
+    videoUrl: 'https://cdn.jsdelivr.net/gh/dhanushparuchuri29/paruchurisportfolio@d8847f1/public/videos/game-edit-720p.mp4',
+    videoFallbackUrl: '/videos/game-edit-720p.mp4',
     previewUrl: '/videos/game-edit-preview.mp4',
     thumbnailUrl: '/assets/aistudio/game_edit_thumb.webp',
     isFeatured: true,
